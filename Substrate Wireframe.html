@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Substrate — Wireframe Concept</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;500;600&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink: #1a1a1a;
+    --paper: #fafaf7;
+    --paper-2: #f2f1ec;
+    --line: #1a1a1a;
+    --line-soft: #9a988f;
+    --accent: oklch(0.72 0.17 55);      /* amber */
+    --accent-soft: oklch(0.94 0.06 65);
+    --warn: oklch(0.65 0.19 25);        /* red-orange */
+    --good: oklch(0.68 0.14 150);       /* green */
+    --note: #555;
+    --rule: 1.5px;
+  }
+  html, body { margin:0; padding:0; background: var(--paper); color: var(--ink); font-family: 'Architects Daughter', 'Kalam', cursive; }
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  body.blueprint{
+    --ink: #e8efff;
+    --paper: #0f1830;
+    --paper-2: #152044;
+    --line: #9cc2ff;
+    --line-soft: #4a6aa8;
+    --accent: oklch(0.85 0.14 200);
+    --accent-soft: oklch(0.35 0.1 220);
+    --warn: oklch(0.8 0.17 30);
+    --good: oklch(0.82 0.14 160);
+    --note: #aebce0;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(156,194,255,0.12) 1px, transparent 0);
+  }
+  body.compact { --gap: 10px; --pad: 12px; }
+  body.roomy   { --gap: 18px; --pad: 20px; }
+  body { --gap: 14px; --pad: 16px; }
+
+  /* ---------- Layout ---------- */
+  .shell{ display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .rail{
+    position: sticky; top: 0; align-self: start;
+    height: 100vh; overflow:auto;
+    border-right: var(--rule) solid var(--line);
+    padding: 24px 20px;
+    background: var(--paper);
+    z-index: 5;
+  }
+  .rail h1{ font-family:'Caveat', cursive; font-size: 40px; line-height: 0.9; margin: 0 0 4px; letter-spacing:-0.5px;}
+  .rail .tag{ font-family:'IBM Plex Mono', monospace; font-size: 10px; color: var(--note); text-transform: uppercase; letter-spacing: 1.5px;}
+  .rail .sublogo{ display:flex; align-items:center; gap:10px; margin-bottom: 22px; }
+  .logo-mark{
+    width: 42px; height: 42px; border: var(--rule) solid var(--line);
+    display:grid; place-items:center;
+    position: relative;
+    transform: rotate(-3deg);
+  }
+  .logo-mark::before, .logo-mark::after{
+    content:""; position:absolute; background: var(--line);
+  }
+  .logo-mark::before{ left: 6px; right: 6px; top: 13px; height: 2px;}
+  .logo-mark::after{ left: 6px; right: 6px; top: 22px; height: 2px; opacity: .6;}
+  .logo-mark span{
+    position: absolute; bottom: 4px; left: 6px; right: 6px; height: 2px; background: var(--line); opacity: .3;
+  }
+
+  .nav-group{ margin-bottom: 18px; }
+  .nav-group h4{
+    font-family:'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.5px; color: var(--note);
+    margin: 0 0 6px;
+  }
+  .nav-group a{
+    display:flex; align-items:center; justify-content:space-between;
+    color: var(--ink); text-decoration: none; padding: 6px 4px;
+    font-family:'Architects Daughter', cursive; font-size: 17px;
+    border-bottom: 1px dashed transparent;
+  }
+  .nav-group a:hover{ border-bottom-color: var(--line); }
+  .nav-group a .n{
+    font-family:'IBM Plex Mono', monospace; font-size: 10px; color: var(--note);
+  }
+
+  .main{ padding: 48px 56px 120px; max-width: 1320px; }
+
+  /* ---------- Sketch primitives ---------- */
+  .sketch-box{
+    border: var(--rule) solid var(--line);
+    border-radius: 8px 10px 8px 12px / 12px 8px 12px 8px;
+    background: var(--paper);
+    padding: var(--pad);
+    position: relative;
+  }
+  .sketch-box.dashed{ border-style: dashed; }
+  .sketch-box.filled{ background: var(--paper-2); }
+  .sketch-box.accent{ border-color: var(--accent); }
+  .sketch-box.warn{ border-color: var(--warn); }
+  .sketch-box.good{ border-color: var(--good); }
+
+  .artboard{
+    border: 2.5px solid var(--line);
+    border-radius: 14px 18px 16px 14px / 18px 14px 18px 14px;
+    background: var(--paper);
+    padding: 0;
+    margin-bottom: 64px;
+    position: relative;
+    box-shadow: 4px 6px 0 rgba(0,0,0,0.08), 10px 14px 0 rgba(0,0,0,0.04);
+  }
+  body.blueprint .artboard{ box-shadow: 4px 6px 0 rgba(156,194,255,0.08); }
+  .artboard-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    padding: 14px 22px 10px;
+    border-bottom: 2px dashed var(--line-soft);
+  }
+  .artboard-head h2{
+    font-family:'Caveat', cursive; font-size: 44px; line-height: 1; margin: 0;
+    letter-spacing: -0.5px;
+  }
+  .artboard-head .meta{
+    font-family:'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--note); text-transform: uppercase; letter-spacing: 1.5px;
+    text-align: right;
+  }
+  .artboard-head .meta strong{ display:block; color: var(--ink); font-size: 13px; letter-spacing: 2px; }
+  .artboard-body{ padding: 22px; }
+
+  /* App chrome inside artboards (the "fake product UI") */
+  .app{
+    border: var(--rule) solid var(--line);
+    border-radius: 10px;
+    display: grid; grid-template-columns: 190px 1fr;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .app-nav{
+    border-right: var(--rule) dashed var(--line-soft);
+    padding: 14px 12px;
+    background: var(--paper-2);
+  }
+  .app-nav .brand{ font-family:'Caveat'; font-size: 22px; margin-bottom: 14px; display:flex; align-items:center; gap:8px;}
+  .app-nav .brand .dot{ width:14px; height:14px; border: 1.5px solid var(--line); background: var(--accent); border-radius: 3px; transform: rotate(-6deg);}
+  .app-nav ul{ list-style:none; padding:0; margin:0; }
+  .app-nav li{
+    font-family:'Architects Daughter', cursive; font-size: 14px;
+    padding: 5px 8px; border-radius: 6px;
+    display:flex; align-items:center; justify-content:space-between;
+    color: var(--ink);
+  }
+  .app-nav li.active{ background: var(--paper); border: 1.5px solid var(--line); }
+  .app-nav li .badge{ font-family:'IBM Plex Mono'; font-size: 9px; background: var(--accent); color: #1a1a1a; padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line);}
+  .app-nav .sep{ margin: 10px 0 6px; font-family:'IBM Plex Mono'; font-size:9px; text-transform:uppercase; color: var(--note); letter-spacing:1.5px;}
+
+  .app-main{ padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0;}
+  .app-topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom: 1.5px dashed var(--line-soft);
+    padding-bottom: 10px;
+  }
+  .crumb{ font-family:'IBM Plex Mono'; font-size: 11px; color: var(--note); letter-spacing: 1px;}
+  .crumb b{ color: var(--ink); font-weight: 600;}
+  .title-lg{ font-family:'Caveat'; font-size: 34px; line-height: 0.95; letter-spacing: -0.3px; margin: 4px 0 0; display:flex; align-items:center; gap: 10px;}
+  .title-lg .pill{ font-family:'IBM Plex Mono'; font-size: 10px; padding: 3px 8px; border: 1.25px solid var(--line); border-radius: 100px; background: var(--paper); letter-spacing:1px; text-transform:uppercase;}
+
+  .btn{ display:inline-flex; align-items:center; gap:6px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); font-family:'Architects Daughter'; font-size: 14px; cursor:pointer;}
+  .btn.primary{ background: var(--accent); }
+  .btn.ghost{ border-style: dashed; }
+  .btn .k{ font-family:'IBM Plex Mono'; font-size:10px; color: var(--note);}
+
+  .kpi-row{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 10px;}
+  .kpi{
+    border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px;
+    background: var(--paper);
+    display:flex; flex-direction:column; gap:4px;
+    position: relative;
+  }
+  .kpi .l{ font-family:'IBM Plex Mono'; font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--note);}
+  .kpi .v{ font-family:'Caveat'; font-size: 34px; line-height: 1;}
+  .kpi .d{ font-family:'IBM Plex Mono'; font-size: 10px; color: var(--note);}
+  .kpi.warn{ border-color: var(--warn); }
+  .kpi.warn .v{ color: var(--warn);}
+  .kpi.good{ border-color: var(--good); }
+  .kpi.accent{ background: var(--accent-soft); }
+
+  .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+  .grid-3{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+  .grid-23{ display:grid; grid-template-columns: 2fr 3fr; gap: 12px;}
+  .grid-32{ display:grid; grid-template-columns: 3fr 2fr; gap: 12px;}
+
+  .panel{
+    border: 1.5px solid var(--line); border-radius: 8px; padding: 12px;
+    background: var(--paper);
+  }
+  .panel.dashed{ border-style: dashed; }
+  .panel h3{
+    font-family:'Caveat'; font-size: 22px; margin: 0 0 8px;
+    display:flex; align-items:center; justify-content:space-between;
+    padding-bottom: 6px;
+    border-bottom: 1.5px dashed var(--line-soft);
+  }
+  .panel h3 .link{ font-family:'IBM Plex Mono'; font-size: 10px; color: var(--note); text-transform: uppercase; letter-spacing: 1px; text-decoration: underline; cursor: pointer;}
+
+  /* Tables */
+  .tbl{ width:100%; border-collapse: collapse; font-family:'IBM Plex Mono'; font-size: 11px;}
+  .tbl th{
+    text-align:left; font-weight: 500; text-transform: uppercase;
+    font-size: 9.5px; letter-spacing: 1.5px; color: var(--note);
+    border-bottom: 1.5px dashed var(--line-soft); padding: 6px 6px;
+  }
+  .tbl td{ padding: 7px 6px; border-bottom: 1px dashed var(--line-soft); vertical-align: middle;}
+  .tbl tr:last-child td{ border-bottom: none;}
+  .tbl .nm{ font-family:'Architects Daughter'; font-size: 13px;}
+
+  /* Status dots */
+  .s{ display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono'; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .s::before{ content:""; width: 8px; height:8px; border-radius: 50%; background: var(--line); border:1px solid var(--line);}
+  .s.ok::before{ background: var(--good); border-color: var(--good);}
+  .s.warn::before{ background: var(--accent); border-color: var(--accent);}
+  .s.bad::before{ background: var(--warn); border-color: var(--warn);}
+  .s.info::before{ background: var(--paper); }
+
+  /* Alert list */
+  .alert-list{ display:flex; flex-direction: column; gap: 8px;}
+  .alert{
+    border: 1.5px solid var(--line); border-radius: 6px; padding: 10px 12px;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+    position: relative;
+  }
+  .alert.warn{ border-color: var(--warn); }
+  .alert.amber{ border-color: var(--accent); background: var(--accent-soft);}
+  .alert .sev{
+    font-family:'IBM Plex Mono'; font-size: 9.5px; text-transform: uppercase;
+    padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px;
+    letter-spacing: 1px;
+  }
+  .alert .sev.p1{ background: var(--warn); color: var(--paper);}
+  .alert .sev.p2{ background: var(--accent);}
+  .alert .sev.p3{ background: var(--paper);}
+  .alert .msg{ font-family:'Architects Daughter'; font-size: 14px;}
+  .alert .msg small{ display:block; font-family:'IBM Plex Mono'; font-size:10px; color:var(--note); margin-top:2px; letter-spacing:0.5px;}
+  .alert .act{ display:flex; gap:6px; }
+  .alert .act .btn{ padding: 4px 8px; font-size: 12px;}
+
+  /* Placeholder chart box */
+  .chart-ph{
+    border: 1.5px dashed var(--line-soft); border-radius: 6px;
+    height: 100%; min-height: 110px;
+    display: grid; place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(0,0,0,0.03) 12px 13px);
+  }
+  body.blueprint .chart-ph{ background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(156,194,255,0.06) 12px 13px); }
+  .chart-ph .cap{ font-family:'IBM Plex Mono'; font-size: 10px; color: var(--note); text-transform: uppercase; letter-spacing: 1.5px; background: var(--paper); padding: 2px 6px; border: 1px dashed var(--line-soft); border-radius: 3px;}
+
+  /* Callout annotations */
+  .callout{
+    position: absolute;
+    font-family: 'Caveat', cursive; font-size: 20px; line-height: 1.05;
+    color: var(--accent); max-width: 200px;
+    z-index: 3;
+    transition: opacity .2s;
+  }
+  .callout::before{
+    content: "";
+    position: absolute;
+    border-top: 1.5px dashed var(--accent);
+    width: var(--len, 60px);
+  }
+  body.no-callouts .callout{ display: none; }
+
+  /* Map placeholder */
+  .map-ph{
+    border: 1.5px dashed var(--line-soft); border-radius: 6px;
+    position: relative; overflow: hidden;
+    min-height: 260px;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(0,0,0,0.05) 0 1px, transparent 2px),
+      radial-gradient(circle at 55% 65%, rgba(0,0,0,0.05) 0 1px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,0.04) 40px 41px),
+      repeating-linear-gradient(0deg, transparent 0 40px, rgba(0,0,0,0.04) 40px 41px);
+  }
+  body.blueprint .map-ph{
+    background:
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(156,194,255,0.08) 40px 41px),
+      repeating-linear-gradient(0deg, transparent 0 40px, rgba(156,194,255,0.08) 40px 41px);
+  }
+  .node{
+    position: absolute; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--line);
+    display: grid; place-items: center;
+    font-family:'IBM Plex Mono'; font-size: 9px;
+  }
+  .node.warn{ border-color: var(--warn); background: var(--warn); color: var(--paper);}
+  .node.ok{ border-color: var(--good); background: var(--good); color: var(--paper);}
+  .node.amber{ border-color: var(--accent); background: var(--accent);}
+  .node-label{
+    position: absolute; font-family:'Architects Daughter'; font-size: 12px;
+    padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--paper); white-space: nowrap;
+  }
+
+  /* Sitemap node tree */
+  .sitemap{ display:flex; flex-direction: column; gap: 16px; align-items:center; padding: 20px 0;}
+  .sm-node{
+    border: 2px solid var(--line); border-radius: 8px;
+    padding: 8px 16px;
+    font-family:'Caveat'; font-size: 22px;
+    background: var(--paper);
+    position: relative;
+  }
+  .sm-node.root{ background: var(--accent); font-size: 28px; padding: 10px 24px;}
+  .sm-row{ display:flex; gap: 20px; flex-wrap: wrap; justify-content: center; position: relative;}
+  .sm-row::before{
+    content:""; position: absolute; top: -10px; left: 50%; width: 2px; height: 10px; background: var(--line);
+  }
+  .sm-branch{ display:flex; flex-direction: column; align-items: center; gap: 10px; position: relative;}
+  .sm-branch::before{
+    content:""; position: absolute; top: -10px; left:50%; transform: translateX(-50%);
+    width: calc(100% + 20px); max-width: none; height: 2px; background: transparent;
+  }
+  .sm-sub{ display:flex; flex-direction:column; gap: 6px; align-items: stretch; padding-left: 16px; border-left: 2px dashed var(--line-soft);}
+  .sm-sub div{ font-family:'Architects Daughter'; font-size: 13px;}
+
+  /* Flow diagram */
+  .flow{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    padding: 30px 10px 40px;
+  }
+  .flow-col{
+    border: 2px solid var(--line); border-radius: 10px;
+    padding: 14px; background: var(--paper);
+    position: relative;
+  }
+  .flow-col h4{
+    font-family:'Caveat'; font-size: 28px; margin: 0 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .flow-col h4 .num{
+    width: 30px; height: 30px; border: 2px solid var(--line); border-radius: 50%;
+    display: grid; place-items: center; font-size: 20px; background: var(--accent);
+  }
+  .flow-col ul{ margin: 0; padding-left: 18px; font-family:'Architects Daughter'; font-size: 14px; line-height: 1.45;}
+  .flow-arrows{
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  /* Drawer / modal mock */
+  .drawer{
+    position: relative; background: var(--paper);
+    border: 1.5px solid var(--line); border-radius: 10px;
+    box-shadow: -10px 0 0 rgba(0,0,0,0.04);
+    padding: 14px 16px;
+  }
+  .drawer-head{ display:flex; justify-content: space-between; align-items:flex-start; padding-bottom: 8px; border-bottom: 1.5px dashed var(--line-soft); margin-bottom: 10px;}
+  .tab-row{ display:flex; gap: 0; border-bottom: 1.5px dashed var(--line-soft); margin-bottom: 10px;}
+  .tab{ padding: 6px 12px; font-family:'Architects Daughter'; font-size: 13px; border: 1.5px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;}
+  .tab.active{ border-color: var(--line); background: var(--paper); position: relative; top: 1.5px; }
+
+  /* UX notes */
+  .notes{
+    background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 18px 22px; font-family:'Architects Daughter'; font-size: 15px; line-height: 1.5;
+  }
+  .notes h3{ font-family:'Caveat'; font-size: 30px; margin: 0 0 8px;}
+  .notes ul{ margin: 0; padding-left: 20px;}
+  .notes li{ margin-bottom: 4px;}
+
+  /* Tweaks panel */
+  #tweaks{
+    position: fixed; right: 20px; bottom: 20px; z-index: 50;
+    background: var(--paper); border: 2px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; width: 240px;
+    font-family:'Architects Daughter';
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+    display: none;
+  }
+  body.tweaks-on #tweaks{ display: block; }
+  #tweaks h4{ font-family:'Caveat'; font-size: 24px; margin: 0 0 10px;}
+  #tweaks .row{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 8px; font-size: 14px;}
+  #tweaks .seg{ display:flex; border: 1.5px solid var(--line); border-radius: 6px; overflow:hidden;}
+  #tweaks .seg button{
+    background: transparent; border: none; padding: 4px 8px; cursor:pointer;
+    font-family:'IBM Plex Mono'; font-size: 10px; text-transform: uppercase;
+    border-right: 1px solid var(--line); color: var(--ink);
+  }
+  #tweaks .seg button:last-child{ border-right: none;}
+  #tweaks .seg button.on{ background: var(--accent); }
+
+  /* Section headers between artboards */
+  .sec-break{
+    margin: 70px 0 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .sec-break .num{
+    font-family:'Caveat'; font-size: 68px; line-height: 0.8;
+    width: 80px; color: var(--accent);
+  }
+  .sec-break h2{
+    font-family:'Caveat'; font-size: 52px; margin: 0; line-height: 0.9;
+  }
+  .sec-break p{
+    font-family:'Architects Daughter'; font-size: 15px; margin: 4px 0 0; color: var(--note); max-width: 540px;
+  }
+
+  /* Mini tag */
+  .tag-mini{
+    display:inline-block;
+    font-family:'IBM Plex Mono'; font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--note);
+  }
+
+  /* Segment bars */
+  .seg-bar{
+    display:flex; height: 8px; border: 1px solid var(--line); border-radius: 4px; overflow:hidden;
+  }
+  .seg-bar span{ display:block; height: 100%; border-right: 1px solid var(--line);}
+  .seg-bar span:last-child{ border-right: none;}
+
+  /* Utility */
+  .row-between{ display:flex; justify-content: space-between; align-items: center;}
+  .mono{ font-family:'IBM Plex Mono'; font-size: 11px;}
+  .muted{ color: var(--note);}
+  .stack-sm{ display:flex; flex-direction:column; gap: 4px;}
+  .stack-md{ display:flex; flex-direction:column; gap: 10px;}
+  .pill-mini{ display:inline-block; border: 1px solid var(--line); border-radius: 100px; padding: 0 6px; font-family:'IBM Plex Mono'; font-size: 9.5px; letter-spacing: 1px;}
+
+  .scribble{ font-family:'Caveat'; font-size: 20px; color: var(--note); }
+
+  /* Responsive-ish: the page is designed at ~1440; allow horizontal scroll */
+  .main > *{ max-width: 1200px; }
+</style>
+</head>
+<body class="with-callouts">
+
+<div class="shell">
+
+  <!-- ====================================================== RAIL -->
+  <aside class="rail">
+    <div class="sublogo">
+      <div class="logo-mark"><span></span></div>
+      <div>
+        <h1>Substrate</h1>
+        <div class="tag">Wireframe v0.1 · Apr 2026</div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <h4>Concept</h4>
+      <a href="#philosophy"><span>Philosophy</span><span class="n">00</span></a>
+      <a href="#sitemap"><span>Sitemap</span><span class="n">01</span></a>
+      <a href="#nav"><span>Navigation</span><span class="n">02</span></a>
+      <a href="#flow"><span>Module Flow</span><span class="n">03</span></a>
+    </div>
+
+    <div class="nav-group">
+      <h4>Screens</h4>
+      <a href="#s-command"><span>Command Center</span><span class="n">04</span></a>
+      <a href="#s-supplier"><span>Suppliers</span><span class="n">05</span></a>
+      <a href="#s-inventory"><span>Inventory Network</span><span class="n">06</span></a>
+      <a href="#s-transport"><span>Transportation</span><span class="n">07</span></a>
+      <a href="#s-alerts"><span>Alerts & Exceptions</span><span class="n">08</span></a>
+      <a href="#s-drawer"><span>Drill-down Drawer</span><span class="n">09</span></a>
+      <a href="#s-exec"><span>Executive View</span><span class="n">10</span></a>
+    </div>
+
+    <div class="nav-group">
+      <h4>Appendix</h4>
+      <a href="#ux"><span>UX / Design notes</span><span class="n">11</span></a>
+      <a href="#data"><span>Placeholder data</span><span class="n">12</span></a>
+    </div>
+
+    <div style="margin-top: 30px; padding-top: 14px; border-top: 1.5px dashed var(--line-soft); font-size: 12px; color: var(--note); font-family:'Architects Daughter';">
+      Toggle <b>Tweaks</b> in the toolbar to change fidelity, theme, density, and annotations.
+    </div>
+  </aside>
+
+
+  <!-- ====================================================== MAIN -->
+  <main class="main">
+
+    <!-- ======== Cover -->
+    <div style="margin-bottom: 60px;">
+      <div class="tag-mini">Wireframe concept · B2B supply chain operating platform</div>
+      <h2 style="font-family:'Caveat'; font-size: 104px; line-height: 0.88; margin: 10px 0 6px; letter-spacing: -1px;">
+        The operating layer<br/>for physical supply.
+      </h2>
+      <p style="font-family:'Architects Daughter'; font-size: 19px; max-width: 720px; color: var(--note); line-height: 1.4;">
+        Substrate unifies <b style="color:var(--ink)">suppliers</b>, <b style="color:var(--ink)">inventory</b>, and <b style="color:var(--ink)">transportation</b> into one operational workflow. This wireframe lays out the site map, main screens, and UX logic that makes the three layers feel like one system — not three tools stitched together.
+      </p>
+      <div style="display:flex; gap: 10px; margin-top: 18px;">
+        <span class="tag-mini">Low-fi · sketch fidelity</span>
+        <span class="tag-mini">7 key screens</span>
+        <span class="tag-mini">AI-native, not AI-bolted</span>
+      </div>
+    </div>
+
+
+    <!-- ============================================ 00 · PHILOSOPHY -->
+    <section id="philosophy" class="sec-break" style="margin-top: 20px;">
+      <div class="num">00</div>
+      <div>
+        <h2>Product philosophy</h2>
+        <p>The beliefs that shape every screen and interaction in this wireframe.</p>
+      </div>
+    </section>
+
+    <div class="grid-3">
+      <div class="sketch-box">
+        <div class="scribble" style="margin-bottom:6px;">Visibility → action</div>
+        <p style="margin:0; font-size:14px;">Every data point ends in a button. Seeing a problem and solving it happen in the same place. No dead-end dashboards.</p>
+      </div>
+      <div class="sketch-box">
+        <div class="scribble" style="margin-bottom:6px;">One operating layer</div>
+        <p style="margin:0; font-size:14px;">Supplier, inventory, and transportation are three views of one connected truth. A click on an SKU reveals its supplier, its carrier, its hub.</p>
+      </div>
+      <div class="sketch-box">
+        <div class="scribble" style="margin-bottom:6px;">Proactive, not passive</div>
+        <p style="margin:0; font-size:14px;">The system predicts stockouts, surfaces supplier risk, and recommends moves before the operator has to chase.</p>
+      </div>
+      <div class="sketch-box accent">
+        <div class="scribble" style="margin-bottom:6px;">Curated carrier network</div>
+        <p style="margin:0; font-size:14px;">Transportation is not a marketplace. It is a trusted network — scorecarded, vetted, and ranked on the lanes your business actually runs.</p>
+      </div>
+      <div class="sketch-box">
+        <div class="scribble" style="margin-bottom:6px;">Intelligence, embedded</div>
+        <p style="margin:0; font-size:14px;">AI lives inline — as risk scores, suggested actions, and “what changed” summaries — never as a floating chat bubble.</p>
+      </div>
+      <div class="sketch-box">
+        <div class="scribble" style="margin-bottom:6px;">Built for operators</div>
+        <p style="margin:0; font-size:14px;">Dense where it needs to be. Fast keyboard nav. No carousel of vanity KPIs. Designed to be used at 8 a.m. with coffee.</p>
+      </div>
+    </div>
+
+
+    <!-- ============================================ 01 · SITEMAP -->
+    <section id="sitemap" class="sec-break">
+      <div class="num">01</div>
+      <div>
+        <h2>Product structure & sitemap</h2>
+        <p>One root, three pillars, one shared intelligence layer. Every screen lives under one of these.</p>
+      </div>
+    </section>
+
+    <div class="sketch-box" style="padding: 30px;">
+      <div class="sitemap">
+        <div class="sm-node root">Substrate · App Root</div>
+        <div class="mono muted" style="font-size:10px;">├── Command Center (home)</div>
+        <div class="sm-row" style="gap: 30px; align-items:flex-start;">
+
+          <div class="sm-branch">
+            <div class="sm-node">Suppliers</div>
+            <div class="sm-sub">
+              <div>· Supplier list</div>
+              <div>· Supplier profile</div>
+              <div>· Scorecards</div>
+              <div>· Purchase orders</div>
+              <div>· Commitments & lead times</div>
+              <div>· Communication log</div>
+              <div>· Risk concentration</div>
+            </div>
+          </div>
+
+          <div class="sm-branch">
+            <div class="sm-node">Inventory</div>
+            <div class="sm-sub">
+              <div>· Network view (map)</div>
+              <div>· Hub list</div>
+              <div>· SKU catalog</div>
+              <div>· Inbound / on-hand / reserved</div>
+              <div>· Low-stock & overstock</div>
+              <div>· Days of supply</div>
+              <div>· Rebalance planner</div>
+            </div>
+          </div>
+
+          <div class="sm-branch">
+            <div class="sm-node">Transportation</div>
+            <div class="sm-sub">
+              <div>· Load board</div>
+              <div>· Shipment detail</div>
+              <div>· Carrier network</div>
+              <div>· Carrier scorecards</div>
+              <div>· Lane performance</div>
+              <div>· Exceptions</div>
+              <div>· Tendering</div>
+            </div>
+          </div>
+
+          <div class="sm-branch">
+            <div class="sm-node" style="background: var(--accent-soft);">Alerts & Exceptions</div>
+            <div class="sm-sub">
+              <div>· Priority queue</div>
+              <div>· Rules & thresholds</div>
+              <div>· Recommendations</div>
+              <div>· History</div>
+            </div>
+          </div>
+
+          <div class="sm-branch">
+            <div class="sm-node">Analytics</div>
+            <div class="sm-sub">
+              <div>· Service levels</div>
+              <div>· Supplier KPIs</div>
+              <div>· Inventory health</div>
+              <div>· Freight spend & reliability</div>
+              <div>· Executive overview</div>
+            </div>
+          </div>
+
+          <div class="sm-branch">
+            <div class="sm-node">Settings</div>
+            <div class="sm-sub">
+              <div>· Workspace & roles</div>
+              <div>· Integrations (ERP, WMS, EDI)</div>
+              <div>· Network config (hubs, lanes)</div>
+              <div>· Alert rules</div>
+              <div>· Carrier approvals</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--line-soft); width: 100%; text-align:center; font-family:'Caveat'; font-size: 22px; color: var(--accent);">
+          ↓ shared intelligence layer ↓
+        </div>
+        <div class="sm-node" style="background: var(--accent);">AI / Risk engine · runs under every module</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================ 02 · NAVIGATION -->
+    <section id="nav" class="sec-break">
+      <div class="num">02</div>
+      <div>
+        <h2>Main navigation</h2>
+        <p>Persistent left rail. Global context bar at top. Right-side drawer for all detail.</p>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Left rail — primary <span class="link">persistent</span></h3>
+        <div class="stack-md">
+          <div class="row-between"><span>◎ Command Center</span><span class="tag-mini">Home</span></div>
+          <div class="row-between"><span>▦ Suppliers</span><span class="mono muted">142</span></div>
+          <div class="row-between"><span>▤ Inventory</span><span class="mono muted">7 hubs</span></div>
+          <div class="row-between"><span>⇆ Transportation</span><span class="mono muted">38 loads</span></div>
+          <div class="row-between"><span>⚠ Alerts</span><span class="tag-mini" style="background:var(--accent);">12 P1</span></div>
+          <div class="row-between"><span>◨ Analytics</span><span class="mono muted"></span></div>
+          <div class="row-between"><span>⚙ Settings</span><span class="mono muted"></span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Top bar — context <span class="link">contextual</span></h3>
+        <div class="stack-md">
+          <div>Workspace switcher · <span class="mono muted">Acme Foods / North America</span></div>
+          <div>Global search (⌘K) — <span class="scribble">"find anything: SKU, supplier, PO, load, hub"</span></div>
+          <div>Date / time horizon: <span class="tag-mini">Today</span> <span class="tag-mini">7d</span> <span class="tag-mini">30d</span> <span class="tag-mini">Custom</span></div>
+          <div>Notifications bell · user avatar · help</div>
+          <div class="muted" style="font-size:13px;">The top bar always reflects the scope of what's below. Change the horizon once, everything updates.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 12px;">
+      <h3>Right drawer — detail without losing context</h3>
+      <p style="margin:0; font-size:14px;">Clicking any row (supplier, SKU, hub, shipment, alert) slides a drawer in from the right over the current page. You can keep drilling: the drawer stacks, and breadcrumbs in its header let you step back. Closing returns you to exactly where you were in the underlying table or view.</p>
+    </div>
+
+
+    <!-- ============================================ 03 · MODULE FLOW -->
+    <section id="flow" class="sec-break">
+      <div class="num">03</div>
+      <div>
+        <h2>How the three modules connect</h2>
+        <p>The same event ripples across Supplier → Inventory → Transportation in real time. Here is the canonical flow.</p>
+      </div>
+    </section>
+
+    <div class="sketch-box" style="padding: 24px;">
+      <div class="flow">
+        <div class="flow-col">
+          <h4><span class="num">1</span> Supplier</h4>
+          <ul>
+            <li>Supplier <b>Kobayashi Foods</b> confirms PO late — ships in 5d, not 2d.</li>
+            <li>Substrate logs the commitment slip against their scorecard.</li>
+            <li>Auto-flag: "Supplier reliability trending down 3 POs in a row."</li>
+          </ul>
+        </div>
+        <div class="flow-col">
+          <h4><span class="num">2</span> Inventory</h4>
+          <ul>
+            <li>Projected arrival into <b>Hub LAX-02</b> shifts right 3 days.</li>
+            <li>Days-of-supply falls below threshold on SKU <code class="mono">BF-221</code>.</li>
+            <li>Rebalance recommendation: pull 40 units from Hub PHX-01.</li>
+          </ul>
+        </div>
+        <div class="flow-col" style="border-color: var(--accent); background: var(--accent-soft);">
+          <h4><span class="num">3</span> Transportation</h4>
+          <ul>
+            <li>Suggest new inbound load: LAX ← PHX, 40 units, <b>2 pre-vetted carriers</b> available.</li>
+            <li>Original inbound tender adjusted for new supplier ship date.</li>
+            <li>Operator clicks <b>Accept plan</b> — tenders go out in one step.</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 4px;">
+        <span class="scribble" style="color: var(--accent);">one event · three views · one decision ↑</span>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 04 — COMMAND CENTER  ==== -->
+    <!-- ============================================================ -->
+    <section id="s-command" class="sec-break">
+      <div class="num">04</div>
+      <div>
+        <h2>Command Center</h2>
+        <p>The home screen. A morning operations briefing: what's on fire, what the system recommends, and what is healthy.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Command Center</h2>
+        <div class="meta"><strong>SCREEN 01 / 07</strong>Main dashboard · default landing</div>
+      </div>
+      <div class="artboard-body">
+        <div class="app">
+
+          <!-- app left nav -->
+          <div class="app-nav">
+            <div class="brand"><span class="dot"></span>Substrate</div>
+            <ul>
+              <li class="active">◎ Command</li>
+              <li>▦ Suppliers <span class="mono muted">142</span></li>
+              <li>▤ Inventory <span class="mono muted">7</span></li>
+              <li>⇆ Transport <span class="mono muted">38</span></li>
+              <li>⚠ Alerts <span class="badge">12</span></li>
+              <li>◨ Analytics</li>
+            </ul>
+            <div class="sep">Saved views</div>
+            <ul>
+              <li style="font-size:13px;">· Morning standup</li>
+              <li style="font-size:13px;">· LAX region</li>
+              <li style="font-size:13px;">· Cold chain</li>
+            </ul>
+            <div class="sep">Workspace</div>
+            <ul>
+              <li style="font-size:13px;">⚙ Settings</li>
+            </ul>
+          </div>
+
+          <!-- app main -->
+          <div class="app-main">
+            <div class="app-topbar">
+              <div>
+                <div class="crumb">Acme Foods · <b>North America</b></div>
+                <div class="title-lg">Good morning, Priya <span class="pill">Live · 8:14 AM PT</span></div>
+              </div>
+              <div style="display:flex; gap: 8px;">
+                <button class="btn ghost">⌘K  Search</button>
+                <button class="btn">Today ▾</button>
+                <button class="btn primary">+ New order</button>
+              </div>
+            </div>
+
+            <!-- KPI row -->
+            <div class="kpi-row">
+              <div class="kpi">
+                <div class="l">Network health</div>
+                <div class="v">87<span style="font-size:14px; color: var(--note);">/100</span></div>
+                <div class="d">▲ 2 vs. last wk</div>
+              </div>
+              <div class="kpi warn">
+                <div class="l">Stockout risk</div>
+                <div class="v">6 SKUs</div>
+                <div class="d">3 critical · 72h window</div>
+              </div>
+              <div class="kpi">
+                <div class="l">On-time supply</div>
+                <div class="v">91%</div>
+                <div class="d">▼ 1.4pp this week</div>
+              </div>
+              <div class="kpi">
+                <div class="l">Loads in motion</div>
+                <div class="v">38</div>
+                <div class="d">4 in exception</div>
+              </div>
+              <div class="kpi accent">
+                <div class="l">Recommended actions</div>
+                <div class="v">9</div>
+                <div class="d">3 save est. $42k</div>
+              </div>
+            </div>
+
+            <!-- Row 2: recommendations + alerts -->
+            <div class="grid-32">
+              <div class="panel" style="position: relative;">
+                <h3>Recommended actions <span class="link">review all →</span></h3>
+                <div class="alert-list">
+                  <div class="alert amber">
+                    <span class="sev p1">P1</span>
+                    <div class="msg">Rebalance <b>BF-221</b> from <b>PHX-01</b> → <b>LAX-02</b> · 40 units
+                      <small>Prevents stockout in 2.6d · est. freight $1,840 · carrier Linehaul Co available</small></div>
+                    <div class="act">
+                      <button class="btn">Review</button>
+                      <button class="btn primary">Accept</button>
+                    </div>
+                  </div>
+                  <div class="alert">
+                    <span class="sev p2">P2</span>
+                    <div class="msg">Re-tender load <b>#L-44129</b> to backup carrier — primary missed 2 pickups
+                      <small>Switch to MeridianX · +$220 cost, +4pp on-time</small></div>
+                    <div class="act">
+                      <button class="btn">Review</button>
+                      <button class="btn primary">Accept</button>
+                    </div>
+                  </div>
+                  <div class="alert">
+                    <span class="sev p2">P2</span>
+                    <div class="msg">Split PO <b>PO-00812</b> — Kobayashi slipped 3d, Hub LAX-02 short
+                      <small>Alt supplier: Shorebird Trading · lead time 2d · price +3.1%</small></div>
+                    <div class="act">
+                      <button class="btn">Review</button>
+                      <button class="btn primary">Accept</button>
+                    </div>
+                  </div>
+                  <div class="alert">
+                    <span class="sev p3">P3</span>
+                    <div class="msg">Clear overstock: <b>SH-104</b> at ORD-03 · 120 units dead
+                      <small>Move to DFW-01 where demand is rising · freight $640</small></div>
+                    <div class="act">
+                      <button class="btn">Review</button>
+                      <button class="btn primary">Accept</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="callout" style="top: -14px; right: 16px; --len: 50px; padding-right: 54px;">
+                  action list, not analytics.<br/>every row = one click away from done.
+                </div>
+              </div>
+
+              <div class="panel">
+                <h3>Network snapshot <span class="link">open map →</span></h3>
+                <div class="map-ph" style="min-height: 260px;">
+                  <div class="node ok" style="left: 12%; top: 28%;"></div>
+                  <div class="node-label" style="left: 6%; top: 12%;">SEA-01</div>
+
+                  <div class="node warn" style="left: 16%; top: 62%;"></div>
+                  <div class="node-label" style="left: 6%; top: 72%;">LAX-02 <span class="muted">· risk</span></div>
+
+                  <div class="node" style="left: 36%; top: 58%;"></div>
+                  <div class="node-label" style="left: 30%; top: 68%;">PHX-01</div>
+
+                  <div class="node amber" style="left: 50%; top: 38%;"></div>
+                  <div class="node-label" style="left: 44%; top: 24%;">DEN-01</div>
+
+                  <div class="node ok" style="left: 72%; top: 30%;"></div>
+                  <div class="node-label" style="left: 66%; top: 16%;">ORD-03</div>
+
+                  <div class="node" style="left: 78%; top: 60%;"></div>
+                  <div class="node-label" style="left: 72%; top: 70%;">DFW-01</div>
+
+                  <div class="node ok" style="left: 88%; top: 46%;"></div>
+                  <div class="node-label" style="left: 82%; top: 54%;">ATL-02</div>
+                </div>
+                <div class="row-between" style="margin-top: 8px; font-size: 11px;" class="mono">
+                  <span class="s ok">healthy</span>
+                  <span class="s warn">watch</span>
+                  <span class="s bad">at risk</span>
+                  <span class="mono muted">7 hubs · 142 suppliers</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: shipments + supplier pulse + today queue -->
+            <div class="grid-3">
+              <div class="panel">
+                <h3>Active shipments <span class="link">all loads →</span></h3>
+                <table class="tbl">
+                  <thead><tr><th>Load</th><th>Lane</th><th>ETA</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="nm">L-44117</td><td>SEA→LAX</td><td>Today 4pm</td><td><span class="s ok">on-time</span></td></tr>
+                    <tr><td class="nm">L-44129</td><td>PHX→LAX</td><td>+3h</td><td><span class="s warn">delay</span></td></tr>
+                    <tr><td class="nm">L-44140</td><td>DFW→ATL</td><td>+9h</td><td><span class="s bad">excpt</span></td></tr>
+                    <tr><td class="nm">L-44145</td><td>ORD→DEN</td><td>Tue 10am</td><td><span class="s ok">on-time</span></td></tr>
+                    <tr><td class="nm">L-44152</td><td>CHI→DFW</td><td>Wed 8am</td><td><span class="s info">pending</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel">
+                <h3>Supplier pulse <span class="link">all suppliers →</span></h3>
+                <table class="tbl">
+                  <thead><tr><th>Supplier</th><th>On-time</th><th>Trend</th></tr></thead>
+                  <tbody>
+                    <tr><td class="nm">Kobayashi Foods</td><td>71%</td><td><span class="s bad">▼ falling</span></td></tr>
+                    <tr><td class="nm">Shorebird Trading</td><td>96%</td><td><span class="s ok">▲ stable</span></td></tr>
+                    <tr><td class="nm">Valmount Co</td><td>88%</td><td><span class="s warn">flat</span></td></tr>
+                    <tr><td class="nm">Ilan Goods</td><td>93%</td><td><span class="s ok">▲</span></td></tr>
+                    <tr><td class="nm">Northline Ag</td><td>82%</td><td><span class="s warn">▼</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel">
+                <h3>Today's queue <span class="link">workspace →</span></h3>
+                <div class="stack-md" style="font-size: 13px;">
+                  <div class="row-between"><span>⬜ Approve 3 tenders</span><span class="pill-mini">9am</span></div>
+                  <div class="row-between"><span>⬜ Review LAX stockout plan</span><span class="pill-mini">10am</span></div>
+                  <div class="row-between"><span>☑ Check PO-00812 status</span><span class="pill-mini muted">done</span></div>
+                  <div class="row-between"><span>⬜ Call Kobayashi Foods</span><span class="pill-mini">11am</span></div>
+                  <div class="row-between"><span>⬜ Weekly freight spend review</span><span class="pill-mini">2pm</span></div>
+                  <div class="row-between"><span>⬜ Approve carrier: Linehaul Co</span><span class="pill-mini">4pm</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 05 — SUPPLIERS     ==== -->
+    <!-- ============================================================ -->
+    <section id="s-supplier" class="sec-break">
+      <div class="num">05</div>
+      <div>
+        <h2>Supplier management</h2>
+        <p>An active roster, not a vendor database. Scorecards, POs, and communication live on one surface.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Suppliers</h2>
+        <div class="meta"><strong>SCREEN 02 / 07</strong>List + profile + scorecard</div>
+      </div>
+      <div class="artboard-body">
+        <div class="app">
+          <div class="app-nav">
+            <div class="brand"><span class="dot"></span>Substrate</div>
+            <ul>
+              <li>◎ Command</li>
+              <li class="active">▦ Suppliers</li>
+              <li>▤ Inventory</li>
+              <li>⇆ Transport</li>
+              <li>⚠ Alerts <span class="badge">12</span></li>
+              <li>◨ Analytics</li>
+            </ul>
+            <div class="sep">Segments</div>
+            <ul>
+              <li style="font-size:13px;">· All (142)</li>
+              <li style="font-size:13px;">· Strategic (14)</li>
+              <li style="font-size:13px;">· At risk (9)</li>
+              <li style="font-size:13px;">· Cold chain (23)</li>
+            </ul>
+          </div>
+          <div class="app-main">
+            <div class="app-topbar">
+              <div>
+                <div class="crumb">Substrate / <b>Suppliers</b></div>
+                <div class="title-lg">Suppliers <span class="pill">142 active · 9 at risk</span></div>
+              </div>
+              <div style="display:flex; gap: 8px;">
+                <button class="btn ghost">Filters</button>
+                <button class="btn ghost">Export</button>
+                <button class="btn primary">+ Onboard supplier</button>
+              </div>
+            </div>
+
+            <!-- supplier KPI strip -->
+            <div class="kpi-row" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="kpi"><div class="l">Avg on-time</div><div class="v">89%</div><div class="d">target 92%</div></div>
+              <div class="kpi"><div class="l">Avg lead time</div><div class="v">11.3d</div><div class="d">▼ 0.4d</div></div>
+              <div class="kpi warn"><div class="l">At-risk suppliers</div><div class="v">9</div><div class="d">2 critical</div></div>
+              <div class="kpi"><div class="l">Risk concentration</div><div class="v">HIGH</div><div class="d">38% of volume in 1 region</div></div>
+            </div>
+
+            <!-- Supplier list + profile drawer -->
+            <div class="grid-23">
+
+              <!-- Table -->
+              <div class="panel">
+                <h3>All suppliers</h3>
+                <table class="tbl">
+                  <thead><tr><th>Supplier</th><th>Category</th><th>OTIF</th><th>Lead</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr style="background: var(--accent-soft);"><td class="nm">Kobayashi Foods ◂ open</td><td>Frozen</td><td>71%</td><td>8d</td><td><span class="s bad">risk</span></td></tr>
+                    <tr><td class="nm">Shorebird Trading</td><td>Ambient</td><td>96%</td><td>6d</td><td><span class="s ok">ok</span></td></tr>
+                    <tr><td class="nm">Valmount Co</td><td>Dairy</td><td>88%</td><td>4d</td><td><span class="s warn">watch</span></td></tr>
+                    <tr><td class="nm">Ilan Goods</td><td>Dry</td><td>93%</td><td>9d</td><td><span class="s ok">ok</span></td></tr>
+                    <tr><td class="nm">Northline Ag</td><td>Produce</td><td>82%</td><td>3d</td><td><span class="s warn">watch</span></td></tr>
+                    <tr><td class="nm">Port & Barrel</td><td>Bev</td><td>97%</td><td>12d</td><td><span class="s ok">ok</span></td></tr>
+                    <tr><td class="nm">Ridgefield Mill</td><td>Dry</td><td>90%</td><td>7d</td><td><span class="s ok">ok</span></td></tr>
+                    <tr><td class="nm">Atlas Canning</td><td>Ambient</td><td>79%</td><td>14d</td><td><span class="s bad">risk</span></td></tr>
+                  </tbody>
+                </table>
+                <div class="mono muted" style="margin-top: 6px; font-size: 10px;">showing 8 of 142 · sorted by risk</div>
+              </div>
+
+              <!-- Profile panel -->
+              <div class="panel" style="position: relative;">
+                <h3>Kobayashi Foods <span class="link">open full profile →</span></h3>
+                <div class="grid-2" style="margin-bottom: 10px;">
+                  <div>
+                    <div class="mono muted" style="font-size:10px;">CATEGORY</div>
+                    <div>Frozen · 14 SKUs</div>
+                  </div>
+                  <div>
+                    <div class="mono muted" style="font-size:10px;">LOCATION</div>
+                    <div>Osaka, JP · ships to LAX/SEA</div>
+                  </div>
+                  <div>
+                    <div class="mono muted" style="font-size:10px;">CONTRACT</div>
+                    <div>MSA signed 2024 · renews Dec</div>
+                  </div>
+                  <div>
+                    <div class="mono muted" style="font-size:10px;">PRIMARY CONTACT</div>
+                    <div>K. Tanaka · 3 msgs today</div>
+                  </div>
+                </div>
+
+                <div class="tab-row">
+                  <div class="tab active">Scorecard</div>
+                  <div class="tab">POs</div>
+                  <div class="tab">SKUs</div>
+                  <div class="tab">Messages</div>
+                  <div class="tab">History</div>
+                </div>
+
+                <!-- scorecard tab content -->
+                <div class="grid-2">
+                  <div>
+                    <div class="mono muted" style="font-size:10px;">ON-TIME (12 WK)</div>
+                    <div class="chart-ph" style="min-height: 90px;"><span class="cap">line chart · declining</span></div>
+                  </div>
+                  <div>
+                    <div class="mono muted" style="font-size:10px;">COMMIT vs ACTUAL</div>
+                    <div class="chart-ph" style="min-height: 90px;"><span class="cap">bar chart · variance</span></div>
+                  </div>
+                </div>
+
+                <div style="margin-top:10px;" class="stack-sm">
+                  <div class="row-between"><span>Reliability score</span><b>71 / 100</b></div>
+                  <div class="seg-bar">
+                    <span style="width: 20%; background: var(--warn);"></span>
+                    <span style="width: 15%; background: var(--accent);"></span>
+                    <span style="width: 36%; background: var(--good);"></span>
+                    <span style="width: 29%; background: var(--paper);"></span>
+                  </div>
+                  <div class="mono muted" style="font-size: 10px;">late 20% · at-risk 15% · on-time 36% · early 29%</div>
+                </div>
+
+                <div style="margin-top: 10px; display:flex; gap: 8px;">
+                  <button class="btn">Message supplier</button>
+                  <button class="btn">Flag concern</button>
+                  <button class="btn primary">Find alternates →</button>
+                </div>
+
+                <div class="callout" style="top: 40px; right: -120px; --len: 40px; padding-left: 50px; max-width: 140px;">
+                  one click jumps<br/>to swap-supplier flow
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 06 — INVENTORY     ==== -->
+    <!-- ============================================================ -->
+    <section id="s-inventory" class="sec-break">
+      <div class="num">06</div>
+      <div>
+        <h2>Inventory network</h2>
+        <p>Map + table together. Every SKU, every hub, every state (on-hand, inbound, reserved, at-risk) in one view.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Inventory Network</h2>
+        <div class="meta"><strong>SCREEN 03 / 07</strong>Map + hub detail + SKU table</div>
+      </div>
+      <div class="artboard-body">
+        <div class="app">
+          <div class="app-nav">
+            <div class="brand"><span class="dot"></span>Substrate</div>
+            <ul>
+              <li>◎ Command</li>
+              <li>▦ Suppliers</li>
+              <li class="active">▤ Inventory</li>
+              <li>⇆ Transport</li>
+              <li>⚠ Alerts <span class="badge">12</span></li>
+            </ul>
+            <div class="sep">Views</div>
+            <ul>
+              <li style="font-size:13px;">· Network map</li>
+              <li style="font-size:13px;">· By hub</li>
+              <li style="font-size:13px;">· By SKU</li>
+              <li style="font-size:13px;">· Rebalance planner</li>
+            </ul>
+          </div>
+          <div class="app-main">
+            <div class="app-topbar">
+              <div>
+                <div class="crumb">Substrate / <b>Inventory</b> / Network</div>
+                <div class="title-lg">Inventory network <span class="pill">7 hubs · 1,284 SKUs</span></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn ghost">Location ▾</button>
+                <button class="btn ghost">Category ▾</button>
+                <button class="btn ghost">Supplier ▾</button>
+                <button class="btn primary">Rebalance planner</button>
+              </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-row">
+              <div class="kpi"><div class="l">Days of supply</div><div class="v">18.4</div><div class="d">network avg</div></div>
+              <div class="kpi warn"><div class="l">Low stock SKUs</div><div class="v">23</div><div class="d">6 critical</div></div>
+              <div class="kpi"><div class="l">Overstock SKUs</div><div class="v">14</div><div class="d">$62k held</div></div>
+              <div class="kpi"><div class="l">In-transit units</div><div class="v">11,204</div><div class="d">38 loads</div></div>
+              <div class="kpi accent"><div class="l">Rebalance opps</div><div class="v">5</div><div class="d">AI suggested</div></div>
+            </div>
+
+            <!-- Map + Hub card -->
+            <div class="grid-32" style="position: relative;">
+              <div class="panel">
+                <h3>Network map <span class="link">toggle heatmap →</span></h3>
+                <div class="map-ph" style="min-height: 280px;">
+                  <div class="node ok" style="left: 10%; top: 28%;"></div>
+                  <div class="node-label" style="left: 4%; top: 14%;">SEA-01 · 22d</div>
+
+                  <div class="node warn" style="left: 14%; top: 58%;"></div>
+                  <div class="node-label" style="left: 4%; top: 68%;">LAX-02 · 4d ⚠</div>
+
+                  <div class="node" style="left: 34%; top: 56%;"></div>
+                  <div class="node-label" style="left: 26%; top: 66%;">PHX-01 · 12d</div>
+
+                  <div class="node amber" style="left: 48%; top: 36%;"></div>
+                  <div class="node-label" style="left: 42%; top: 22%;">DEN-01 · 8d</div>
+
+                  <div class="node ok" style="left: 70%; top: 28%;"></div>
+                  <div class="node-label" style="left: 62%; top: 14%;">ORD-03 · 28d</div>
+
+                  <div class="node" style="left: 76%; top: 58%;"></div>
+                  <div class="node-label" style="left: 68%; top: 68%;">DFW-01 · 16d</div>
+
+                  <div class="node ok" style="left: 88%; top: 44%;"></div>
+                  <div class="node-label" style="left: 80%; top: 52%;">ATL-02 · 21d</div>
+
+                  <!-- Rebalance hint line -->
+                  <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+                    <line x1="39%" y1="60%" x2="17%" y2="60%" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" style="color: var(--accent);" />
+                  </svg>
+                </div>
+                <div class="mono muted" style="margin-top: 6px; font-size: 10px;">hover any node for drilldown · dashed lines = suggested rebalances</div>
+              </div>
+
+              <div class="panel">
+                <h3>Hub · LAX-02 <span class="link">open hub →</span></h3>
+                <div class="stack-md">
+                  <div class="row-between"><span class="mono muted" style="font-size:10px;">STATUS</span><span class="s bad">at risk</span></div>
+                  <div class="row-between"><span class="mono muted" style="font-size:10px;">DAYS OF SUPPLY</span><b>4.1 days</b></div>
+                  <div class="row-between"><span class="mono muted" style="font-size:10px;">ON-HAND</span><b>3,210 units</b></div>
+                  <div class="row-between"><span class="mono muted" style="font-size:10px;">INBOUND (7D)</span><b>1,840 units</b></div>
+                  <div class="row-between"><span class="mono muted" style="font-size:10px;">RESERVED</span><b>620 units</b></div>
+
+                  <div style="margin-top: 4px;" class="stack-sm">
+                    <div class="mono muted" style="font-size:10px;">FLOW</div>
+                    <div class="seg-bar">
+                      <span style="width:42%; background: var(--good);"></span>
+                      <span style="width:20%; background: var(--accent);"></span>
+                      <span style="width:10%; background: var(--warn);"></span>
+                      <span style="width:28%; background: var(--paper);"></span>
+                    </div>
+                    <div class="mono muted" style="font-size: 9.5px;">on-hand · inbound · reserved · free cap</div>
+                  </div>
+
+                  <button class="btn primary" style="align-self:flex-start;">View rebalance plan →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SKU table -->
+            <div class="panel">
+              <h3>SKU status at LAX-02 <span class="link">all SKUs →</span></h3>
+              <table class="tbl">
+                <thead><tr><th>SKU</th><th>Category</th><th>On-hand</th><th>Inbound</th><th>Reserved</th><th>DoS</th><th>Supplier</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="nm">BF-221</td><td>Frozen</td><td>140</td><td>0</td><td>58</td><td>2.6</td><td>Kobayashi</td><td><span class="s bad">stockout risk</span></td></tr>
+                  <tr><td class="nm">BF-318</td><td>Frozen</td><td>620</td><td>240</td><td>80</td><td>9.1</td><td>Kobayashi</td><td><span class="s warn">watch</span></td></tr>
+                  <tr><td class="nm">DR-042</td><td>Dry</td><td>1,120</td><td>600</td><td>120</td><td>24.3</td><td>Ilan Goods</td><td><span class="s ok">healthy</span></td></tr>
+                  <tr><td class="nm">SH-104</td><td>Ambient</td><td>2,400</td><td>0</td><td>60</td><td>52.0</td><td>Shorebird</td><td><span class="s warn">overstock</span></td></tr>
+                  <tr><td class="nm">DA-229</td><td>Dairy</td><td>210</td><td>80</td><td>40</td><td>5.8</td><td>Valmount</td><td><span class="s warn">low</span></td></tr>
+                  <tr><td class="nm">PR-014</td><td>Produce</td><td>90</td><td>200</td><td>30</td><td>3.4</td><td>Northline</td><td><span class="s bad">low</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 07 — TRANSPORTATION  == -->
+    <!-- ============================================================ -->
+    <section id="s-transport" class="sec-break">
+      <div class="num">07</div>
+      <div>
+        <h2>Transportation execution</h2>
+        <p>Loads, lanes, and the pre-vetted carrier network. Curated, not a marketplace.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Transportation</h2>
+        <div class="meta"><strong>SCREEN 04 / 07</strong>Load board + carrier assignment</div>
+      </div>
+      <div class="artboard-body">
+        <div class="app">
+          <div class="app-nav">
+            <div class="brand"><span class="dot"></span>Substrate</div>
+            <ul>
+              <li>◎ Command</li>
+              <li>▦ Suppliers</li>
+              <li>▤ Inventory</li>
+              <li class="active">⇆ Transport</li>
+              <li>⚠ Alerts <span class="badge">12</span></li>
+            </ul>
+            <div class="sep">Transport</div>
+            <ul>
+              <li style="font-size:13px;">· Load board</li>
+              <li style="font-size:13px;">· In transit (38)</li>
+              <li style="font-size:13px;">· Exceptions (4)</li>
+              <li style="font-size:13px;">· Tendering (6)</li>
+              <li style="font-size:13px;">· Carrier network (28)</li>
+              <li style="font-size:13px;">· Lane analytics</li>
+            </ul>
+          </div>
+          <div class="app-main">
+            <div class="app-topbar">
+              <div>
+                <div class="crumb">Substrate / <b>Transportation</b> / Load board</div>
+                <div class="title-lg">Load board <span class="pill">38 in motion · 4 exceptions</span></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn ghost">Lane ▾</button>
+                <button class="btn ghost">Carrier ▾</button>
+                <button class="btn ghost">Status ▾</button>
+                <button class="btn primary">+ Create load</button>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi"><div class="l">On-time delivery</div><div class="v">94%</div><div class="d">30d avg</div></div>
+              <div class="kpi warn"><div class="l">Active exceptions</div><div class="v">4</div><div class="d">2 missed pickup</div></div>
+              <div class="kpi"><div class="l">Avg cost / mile</div><div class="v">$2.31</div><div class="d">▼ 3%</div></div>
+              <div class="kpi"><div class="l">Approved carriers</div><div class="v">28</div><div class="d">6 preferred</div></div>
+              <div class="kpi accent"><div class="l">Tender suggestions</div><div class="v">6</div><div class="d">AI-matched</div></div>
+            </div>
+
+            <!-- Load table + carrier side -->
+            <div class="grid-32">
+              <div class="panel">
+                <h3>Loads <span class="link">map view →</span></h3>
+                <table class="tbl">
+                  <thead><tr><th>Load</th><th>Lane</th><th>Pickup</th><th>ETA</th><th>Carrier</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="nm">L-44117</td><td>SEA→LAX</td><td>Mon 6a</td><td>Mon 4p</td><td>Linehaul Co</td><td><span class="s ok">rolling</span></td></tr>
+                    <tr style="background: var(--accent-soft);"><td class="nm">L-44129 ◂</td><td>PHX→LAX</td><td>Mon 9a</td><td>+3h</td><td>Trailwind</td><td><span class="s warn">delay</span></td></tr>
+                    <tr><td class="nm">L-44133</td><td>LAX→DEN</td><td>Mon 2p</td><td>Tue 9a</td><td>MeridianX</td><td><span class="s ok">rolling</span></td></tr>
+                    <tr><td class="nm">L-44140</td><td>DFW→ATL</td><td>Sun 10p</td><td>+9h</td><td>(primary missed)</td><td><span class="s bad">excpt</span></td></tr>
+                    <tr><td class="nm">L-44145</td><td>ORD→DEN</td><td>Tue 4a</td><td>Tue 10a</td><td>Blueridge</td><td><span class="s ok">scheduled</span></td></tr>
+                    <tr><td class="nm">L-44152</td><td>CHI→DFW</td><td>Wed 5a</td><td>Wed 8p</td><td>— (tendering)</td><td><span class="s info">open</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Carrier match panel -->
+              <div class="panel" style="position: relative;">
+                <h3>Assign carrier · L-44152 <span class="link">see full network →</span></h3>
+                <div class="stack-sm" style="margin-bottom: 8px;">
+                  <div class="mono muted" style="font-size:10px;">LANE</div>
+                  <div>CHI → DFW · 930 mi · dry van · 40 pallets</div>
+                  <div class="mono muted" style="font-size:10px;">REQUIRED BY</div>
+                  <div>Wed · 8am CT</div>
+                </div>
+                <div class="tab-row">
+                  <div class="tab active">Suggested</div>
+                  <div class="tab">Preferred</div>
+                  <div class="tab">All approved</div>
+                </div>
+
+                <div class="stack-md">
+                  <div class="sketch-box filled" style="padding: 10px;">
+                    <div class="row-between"><b>Linehaul Co</b><span class="tag-mini">preferred</span></div>
+                    <div class="mono muted" style="font-size:10px;">OTIF 96% · $2.18/mi · 32 loads w/ you</div>
+                    <div class="seg-bar" style="margin-top: 6px;">
+                      <span style="width:96%; background: var(--good);"></span><span style="width: 4%; background: var(--paper);"></span>
+                    </div>
+                    <div style="margin-top: 8px; display:flex; gap: 6px;"><button class="btn primary">Tender</button><button class="btn">Details</button></div>
+                  </div>
+                  <div class="sketch-box" style="padding: 10px;">
+                    <div class="row-between"><b>MeridianX</b><span class="tag-mini">approved</span></div>
+                    <div class="mono muted" style="font-size:10px;">OTIF 92% · $2.05/mi · 11 loads</div>
+                    <div class="seg-bar" style="margin-top: 6px;">
+                      <span style="width:92%; background: var(--good);"></span><span style="width: 8%; background: var(--paper);"></span>
+                    </div>
+                    <div style="margin-top: 8px; display:flex; gap: 6px;"><button class="btn">Tender</button><button class="btn">Details</button></div>
+                  </div>
+                  <div class="sketch-box dashed" style="padding: 10px; opacity: .8;">
+                    <div class="row-between"><b>Blueridge Freight</b><span class="tag-mini">approved</span></div>
+                    <div class="mono muted" style="font-size:10px;">OTIF 88% · $1.96/mi · 4 loads</div>
+                    <div class="seg-bar" style="margin-top: 6px;">
+                      <span style="width:88%; background: var(--good);"></span><span style="width: 12%; background: var(--paper);"></span>
+                    </div>
+                    <div style="margin-top: 8px; display:flex; gap: 6px;"><button class="btn">Tender</button><button class="btn">Details</button></div>
+                  </div>
+                </div>
+
+                <div class="callout" style="top: 8px; right: -110px; --len: 40px; padding-left: 50px; max-width: 140px;">
+                  only pre-vetted carriers.<br/>ranked for THIS lane.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 08 — ALERTS        ==== -->
+    <!-- ============================================================ -->
+    <section id="s-alerts" class="sec-break">
+      <div class="num">08</div>
+      <div>
+        <h2>Alerts & Exceptions</h2>
+        <p>The priority queue for the whole operation. One list, ranked by urgency, with an action on every row.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Alerts & Exceptions</h2>
+        <div class="meta"><strong>SCREEN 05 / 07</strong>Priority queue · action-first</div>
+      </div>
+      <div class="artboard-body">
+        <div class="app">
+          <div class="app-nav">
+            <div class="brand"><span class="dot"></span>Substrate</div>
+            <ul>
+              <li>◎ Command</li>
+              <li>▦ Suppliers</li>
+              <li>▤ Inventory</li>
+              <li>⇆ Transport</li>
+              <li class="active">⚠ Alerts <span class="badge">12</span></li>
+            </ul>
+            <div class="sep">Queues</div>
+            <ul>
+              <li style="font-size:13px;">· All (27)</li>
+              <li style="font-size:13px;">· Assigned to me (8)</li>
+              <li style="font-size:13px;">· Supplier (9)</li>
+              <li style="font-size:13px;">· Inventory (11)</li>
+              <li style="font-size:13px;">· Transport (7)</li>
+            </ul>
+            <div class="sep">Rules</div>
+            <ul>
+              <li style="font-size:13px;">· Thresholds</li>
+              <li style="font-size:13px;">· Routing</li>
+            </ul>
+          </div>
+          <div class="app-main">
+            <div class="app-topbar">
+              <div>
+                <div class="crumb">Substrate / <b>Alerts</b></div>
+                <div class="title-lg">Alerts & exceptions <span class="pill">12 P1 · 27 total</span></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn ghost">Source ▾</button>
+                <button class="btn ghost">Owner ▾</button>
+                <button class="btn ghost">Status: open ▾</button>
+                <button class="btn">Bulk acknowledge</button>
+              </div>
+            </div>
+
+            <!-- Priority counters -->
+            <div class="kpi-row" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="kpi warn"><div class="l">P1 · critical</div><div class="v">12</div><div class="d">action required</div></div>
+              <div class="kpi"><div class="l">P2 · high</div><div class="v">9</div><div class="d">review today</div></div>
+              <div class="kpi"><div class="l">P3 · watch</div><div class="v">6</div><div class="d">FYI</div></div>
+              <div class="kpi good"><div class="l">Avg resolution</div><div class="v">38 min</div><div class="d">▼ 12m wk/wk</div></div>
+            </div>
+
+            <div class="panel">
+              <h3>Priority queue</h3>
+              <div class="alert-list">
+                <div class="alert warn">
+                  <span class="sev p1">P1</span>
+                  <div class="msg"><b>Stockout risk</b> · BF-221 at LAX-02 within 2.6 days · supplier Kobayashi slipped 3d
+                    <small>source: inventory + supplier · rec: rebalance from PHX-01 (40u) · owner: Priya S.</small></div>
+                  <div class="act"><button class="btn">Snooze</button><button class="btn primary">Open plan</button></div>
+                </div>
+                <div class="alert warn">
+                  <span class="sev p1">P1</span>
+                  <div class="msg"><b>Shipment missed pickup</b> · Load L-44140 DFW→ATL · 9h behind
+                    <small>source: transport · rec: re-tender to MeridianX (+$220, +4pp OTIF)</small></div>
+                  <div class="act"><button class="btn">Snooze</button><button class="btn primary">Re-tender</button></div>
+                </div>
+                <div class="alert warn">
+                  <span class="sev p1">P1</span>
+                  <div class="msg"><b>Supplier reliability trend</b> · Kobayashi 3 consecutive late POs, OTIF 71%
+                    <small>source: supplier · rec: diversify 20% of volume to Shorebird</small></div>
+                  <div class="act"><button class="btn">Dismiss</button><button class="btn primary">Find alternates</button></div>
+                </div>
+                <div class="alert amber">
+                  <span class="sev p2">P2</span>
+                  <div class="msg"><b>Overstock aging</b> · SH-104 at ORD-03, 120u dead 45+ days
+                    <small>source: inventory · rec: transfer to DFW-01 where demand rising</small></div>
+                  <div class="act"><button class="btn">Snooze</button><button class="btn primary">Plan transfer</button></div>
+                </div>
+                <div class="alert amber">
+                  <span class="sev p2">P2</span>
+                  <div class="msg"><b>Lane cost drift</b> · PHX→LAX avg cost +9% this month
+                    <small>source: transport · rec: re-quote with 3 alt carriers</small></div>
+                  <div class="act"><button class="btn">Dismiss</button><button class="btn primary">Open lane</button></div>
+                </div>
+                <div class="alert">
+                  <span class="sev p3">P3</span>
+                  <div class="msg"><b>Customs doc gap</b> · PO-00845 · missing commercial invoice
+                    <small>source: supplier · rec: request from Valmount · auto-draft ready</small></div>
+                  <div class="act"><button class="btn">Dismiss</button><button class="btn primary">Send draft</button></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 09 — DRILL DRAWER   === -->
+    <!-- ============================================================ -->
+    <section id="s-drawer" class="sec-break">
+      <div class="num">09</div>
+      <div>
+        <h2>Drill-down drawer</h2>
+        <p>A single pattern: click any entity (SKU, supplier, load, hub, alert) and a stacking drawer slides over — never full page-nav.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Detail drawer · SKU BF-221</h2>
+        <div class="meta"><strong>SCREEN 06 / 07</strong>Stacking side drawer · over any page</div>
+      </div>
+      <div class="artboard-body">
+
+        <div style="display:grid; grid-template-columns: 1fr 440px; gap: 16px; align-items:stretch;">
+
+          <!-- faded underlying page -->
+          <div class="panel" style="opacity: .45; filter: saturate(0.6); min-height: 540px;">
+            <h3>Inventory / LAX-02 <span class="link">(page behind drawer)</span></h3>
+            <div class="kpi-row" style="grid-template-columns: repeat(3, 1fr);">
+              <div class="kpi"><div class="l">On hand</div><div class="v">3,210</div></div>
+              <div class="kpi"><div class="l">Inbound</div><div class="v">1,840</div></div>
+              <div class="kpi warn"><div class="l">DoS</div><div class="v">4.1</div></div>
+            </div>
+            <div class="panel" style="margin-top: 10px;"><h3>SKU table</h3>
+              <table class="tbl">
+                <tr><td class="nm">BF-221</td><td>140u</td><td>2.6 DoS</td><td><span class="s bad">risk</span></td></tr>
+                <tr><td class="nm">BF-318</td><td>620u</td><td>9.1 DoS</td><td><span class="s warn">watch</span></td></tr>
+                <tr><td class="nm">DR-042</td><td>1,120u</td><td>24 DoS</td><td><span class="s ok">ok</span></td></tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- drawer -->
+          <div class="drawer">
+            <div class="drawer-head">
+              <div>
+                <div class="crumb">LAX-02 / <b>SKU</b></div>
+                <div class="title-lg" style="font-size: 26px;">BF-221</div>
+                <div class="mono muted" style="font-size: 10px;">FROZEN · KOBAYASHI FOODS · CASE PACK 12</div>
+              </div>
+              <div style="display:flex; gap: 6px;">
+                <button class="btn ghost">⇱ Expand</button>
+                <button class="btn ghost">✕</button>
+              </div>
+            </div>
+
+            <div class="grid-3" style="grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+              <div class="kpi warn"><div class="l">On hand</div><div class="v" style="font-size:26px;">140</div></div>
+              <div class="kpi"><div class="l">Inbound</div><div class="v" style="font-size:26px;">0</div></div>
+              <div class="kpi warn"><div class="l">DoS</div><div class="v" style="font-size:26px;">2.6</div></div>
+            </div>
+
+            <div class="tab-row" style="margin-top: 10px;">
+              <div class="tab active">Overview</div>
+              <div class="tab">Suppliers</div>
+              <div class="tab">Movement</div>
+              <div class="tab">Loads</div>
+              <div class="tab">Timeline</div>
+            </div>
+
+            <div class="stack-md">
+              <div>
+                <div class="mono muted" style="font-size:10px;">DEMAND 30D</div>
+                <div class="chart-ph" style="min-height: 80px;"><span class="cap">trend · rising</span></div>
+              </div>
+
+              <div class="sketch-box accent" style="padding: 10px;">
+                <div class="scribble" style="font-size:18px; margin-bottom: 4px;">Risk: stockout in 2.6d</div>
+                <div style="font-size: 13px;">Supplier Kobayashi slipped PO-00812 by 3 days. Recommended: rebalance 40u from PHX-01 via Linehaul Co (next pickup Mon 9a).</div>
+                <div style="margin-top: 8px; display:flex; gap:6px;"><button class="btn">Dismiss</button><button class="btn primary">Accept plan</button></div>
+              </div>
+
+              <div>
+                <div class="mono muted" style="font-size:10px;">CONNECTED ENTITIES</div>
+                <div style="display:flex; flex-direction: column; gap: 4px; font-size: 13px;">
+                  <div class="row-between"><span>⇢ Supplier · Kobayashi Foods</span><span class="s warn">OTIF 71%</span></div>
+                  <div class="row-between"><span>⇢ Open PO · PO-00812</span><span class="s warn">3d late</span></div>
+                  <div class="row-between"><span>⇢ Load · L-44129 PHX→LAX</span><span class="s warn">+3h</span></div>
+                  <div class="row-between"><span>⇢ Alt supplier · Shorebird Tr.</span><span class="s ok">avail</span></div>
+                </div>
+                <div class="mono muted" style="margin-top: 6px; font-size: 10px;">each link opens a NEW drawer on top of this one →</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ SCREEN 10 — EXECUTIVE      === -->
+    <!-- ============================================================ -->
+    <section id="s-exec" class="sec-break">
+      <div class="num">10</div>
+      <div>
+        <h2>Executive overview</h2>
+        <p>A cleaner strategic view for leadership. Same data, fewer rows. Trends and exposure, not tickets.</p>
+      </div>
+    </section>
+
+    <div class="artboard">
+      <div class="artboard-head">
+        <h2>Executive Overview</h2>
+        <div class="meta"><strong>SCREEN 07 / 07</strong>Leadership view · weekly horizon</div>
+      </div>
+      <div class="artboard-body">
+        <div class="app">
+          <div class="app-nav">
+            <div class="brand"><span class="dot"></span>Substrate</div>
+            <ul>
+              <li>◎ Command</li>
+              <li>▦ Suppliers</li>
+              <li>▤ Inventory</li>
+              <li>⇆ Transport</li>
+              <li>⚠ Alerts</li>
+              <li class="active">◨ Analytics</li>
+            </ul>
+            <div class="sep">Analytics</div>
+            <ul>
+              <li style="font-size:13px;">· Executive overview</li>
+              <li style="font-size:13px;">· Service levels</li>
+              <li style="font-size:13px;">· Supplier KPIs</li>
+              <li style="font-size:13px;">· Inventory health</li>
+              <li style="font-size:13px;">· Freight spend</li>
+            </ul>
+          </div>
+          <div class="app-main">
+            <div class="app-topbar">
+              <div>
+                <div class="crumb">Substrate / Analytics / <b>Executive</b></div>
+                <div class="title-lg">Weekly overview <span class="pill">wk 17 · Apr 13–19</span></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn ghost">Download PDF</button>
+                <button class="btn ghost">Share</button>
+                <button class="btn">Prev wk ↔</button>
+              </div>
+            </div>
+
+            <div class="kpi-row" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="kpi good"><div class="l">Service level</div><div class="v">97.1%</div><div class="d">target 96%</div></div>
+              <div class="kpi"><div class="l">Inventory health</div><div class="v">84</div><div class="d">/100 · ▲ 2</div></div>
+              <div class="kpi warn"><div class="l">Supplier exposure</div><div class="v">38%</div><div class="d">top 3 suppliers</div></div>
+              <div class="kpi"><div class="l">Freight spend</div><div class="v">$412k</div><div class="d">▼ 3.2% wk/wk</div></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="panel">
+                <h3>Service risk map</h3>
+                <div class="chart-ph" style="min-height: 150px;"><span class="cap">heatmap · region × category · risk</span></div>
+                <div class="mono muted" style="font-size: 10px; margin-top: 6px;">West region / frozen shows elevated exposure this week.</div>
+              </div>
+              <div class="panel">
+                <h3>Supplier performance</h3>
+                <div class="chart-ph" style="min-height: 150px;"><span class="cap">bar chart · OTIF by supplier</span></div>
+                <div class="mono muted" style="font-size: 10px; margin-top: 6px;">3 suppliers below target. Diversification memo auto-drafted.</div>
+              </div>
+              <div class="panel">
+                <h3>Inventory network health</h3>
+                <div class="chart-ph" style="min-height: 150px;"><span class="cap">line · DoS trend by hub</span></div>
+              </div>
+              <div class="panel">
+                <h3>Transportation reliability</h3>
+                <div class="chart-ph" style="min-height: 150px;"><span class="cap">line · OTIF + cost/mi by lane</span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>What changed this week <span class="link">see all →</span></h3>
+              <div class="stack-sm" style="font-size: 14px;">
+                <div>· <b>Kobayashi Foods</b> reliability dropped 14pp — diversification recommended.</div>
+                <div>· <b>LAX-02</b> hub moved from "healthy" to "at risk" — rebalance plan active.</div>
+                <div>· <b>Lane PHX→LAX</b> cost up 9% — re-quote triggered with 3 alt carriers.</div>
+                <div>· <b>Overall service level</b> held above target despite 4 shipment exceptions.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ 11 · UX NOTES            ===== -->
+    <!-- ============================================================ -->
+    <section id="ux" class="sec-break">
+      <div class="num">11</div>
+      <div>
+        <h2>UX & design direction notes</h2>
+        <p>Cross-cutting rules to keep Substrate feeling premium, operational, and modern.</p>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <div class="notes">
+        <h3>Typography & color</h3>
+        <ul>
+          <li>Monospace for numbers, IDs, lane codes, timestamps — reinforces operational feel.</li>
+          <li>Light, neutral base with 1 functional accent (amber) for "action required" — never decorative.</li>
+          <li>Status: green = ok, amber = watch, red = at risk. Only these three. No purple/blue "info" noise.</li>
+          <li>Dense, not crowded: 14–16px body, 11–12px metadata, generous line-height on tables.</li>
+        </ul>
+      </div>
+      <div class="notes">
+        <h3>Information density</h3>
+        <ul>
+          <li>Tables are first-class — sortable, pinnable, keyboard-navigable.</li>
+          <li>Every row has a primary action button visible without hover.</li>
+          <li>Maps and charts are supporting, not central. Operators scan lists, not dashboards.</li>
+          <li>Sparkline-sized charts inline; full charts only in Analytics.</li>
+        </ul>
+      </div>
+      <div class="notes">
+        <h3>Interaction model</h3>
+        <ul>
+          <li>⌘K global search — jumps to any SKU, supplier, PO, load, hub.</li>
+          <li>Right-side drawer is the only detail surface. It stacks. It never navigates away.</li>
+          <li>Every KPI is clickable and scopes the view below.</li>
+          <li>Bulk actions on every list (acknowledge, tender, reassign, export).</li>
+        </ul>
+      </div>
+      <div class="notes">
+        <h3>AI surfacing</h3>
+        <ul>
+          <li>AI shows up as: risk scores on entities, rec cards on Command Center & Alerts, "what changed" summaries.</li>
+          <li>Every recommendation shows reasoning in one line + a <b>Why?</b> expand.</li>
+          <li>No chatbot. A command palette with natural-language queries exists, but it's input, not conversation.</li>
+          <li>Recommendations are accepted/rejected — and the system learns from that.</li>
+        </ul>
+      </div>
+      <div class="notes">
+        <h3>Trust & operations</h3>
+        <ul>
+          <li>Carrier network is branded as "pre-vetted" — every carrier card shows approval status + your history.</li>
+          <li>Every change is audited. A "who did what" log is always one click away.</li>
+          <li>Integrations badge (ERP / WMS / EDI) shown wherever data originated — no mystery numbers.</li>
+        </ul>
+      </div>
+      <div class="notes">
+        <h3>Responsiveness</h3>
+        <ul>
+          <li>Designed first at 1440 desktop. Tablet folds rail to icons. Phone is alerts + drill-down only.</li>
+          <li>Print / PDF view exists for Executive Overview (for Monday morning leadership meetings).</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- ============================ 12 · PLACEHOLDER DATA    ===== -->
+    <!-- ============================================================ -->
+    <section id="data" class="sec-break">
+      <div class="num">12</div>
+      <div>
+        <h2>Placeholder data labels</h2>
+        <p>Nomenclature used throughout this wireframe so a designer or PM can build on it consistently.</p>
+      </div>
+    </section>
+
+    <div class="grid-3">
+      <div class="panel">
+        <h3>Suppliers</h3>
+        <div class="mono" style="font-size: 11px; line-height: 1.7;">
+          Kobayashi Foods (frozen)<br/>
+          Shorebird Trading (ambient)<br/>
+          Valmount Co (dairy)<br/>
+          Ilan Goods (dry)<br/>
+          Northline Ag (produce)<br/>
+          Port &amp; Barrel (bev)<br/>
+          Ridgefield Mill (dry)<br/>
+          Atlas Canning (ambient)
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Hubs &amp; lanes</h3>
+        <div class="mono" style="font-size: 11px; line-height: 1.7;">
+          SEA-01 · LAX-02 · PHX-01<br/>
+          DEN-01 · ORD-03 · DFW-01 · ATL-02<br/>
+          Lanes: SEA→LAX, PHX→LAX,<br/>
+          LAX→DEN, DFW→ATL,<br/>
+          ORD→DEN, CHI→DFW
+        </div>
+      </div>
+      <div class="panel">
+        <h3>SKUs &amp; IDs</h3>
+        <div class="mono" style="font-size: 11px; line-height: 1.7;">
+          SKU: BF-221, BF-318, DR-042,<br/>
+          SH-104, DA-229, PR-014<br/>
+          PO: PO-00812, PO-00845<br/>
+          Load: L-44117 … L-44152<br/>
+          Carriers: Linehaul Co, MeridianX,<br/>
+          Trailwind, Blueridge Freight
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Footer -->
+    <div style="margin-top: 80px; padding-top: 20px; border-top: 2px dashed var(--line-soft); font-family:'Architects Daughter'; font-size: 14px; color: var(--note); display:flex; justify-content: space-between;">
+      <span>Substrate · Wireframe v0.1 · designed at 1440 · April 2026</span>
+      <span>◎ next step: hi-fi of Command Center, then Inventory Network</span>
+    </div>
+
+  </main>
+</div>
+
+
+<!-- ============================================================ TWEAKS -->
+<div id="tweaks">
+  <h4>Tweaks</h4>
+  <div class="row">
+    <span>Theme</span>
+    <div class="seg" data-group="theme">
+      <button data-val="sketch" class="on">Sketch</button>
+      <button data-val="blueprint">Blueprint</button>
+    </div>
+  </div>
+  <div class="row">
+    <span>Density</span>
+    <div class="seg" data-group="density">
+      <button data-val="compact">Tight</button>
+      <button data-val="normal" class="on">Normal</button>
+      <button data-val="roomy">Roomy</button>
+    </div>
+  </div>
+  <div class="row">
+    <span>Annotations</span>
+    <div class="seg" data-group="callouts">
+      <button data-val="on" class="on">On</button>
+      <button data-val="off">Off</button>
+    </div>
+  </div>
+  <div class="row">
+    <span>Show placeholders</span>
+    <div class="seg" data-group="phs">
+      <button data-val="on" class="on">On</button>
+      <button data-val="off">Off</button>
+    </div>
+  </div>
+  <div style="font-size: 11px; color: var(--note); margin-top: 4px;">
+    Toggle the <b>Tweaks</b> button in the toolbar to hide/show this panel.
+  </div>
+</div>
+
+<script>
+(function(){
+  const body = document.body;
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "theme": "sketch",
+    "density": "normal",
+    "callouts": "on",
+    "phs": "on"
+  }/*EDITMODE-END*/;
+
+  const state = Object.assign({}, TWEAK_DEFAULTS);
+
+  function apply(){
+    body.classList.toggle('blueprint', state.theme === 'blueprint');
+    body.classList.remove('compact','roomy');
+    if(state.density === 'compact') body.classList.add('compact');
+    if(state.density === 'roomy') body.classList.add('roomy');
+    body.classList.toggle('no-callouts', state.callouts === 'off');
+    body.classList.toggle('no-phs', state.phs === 'off');
+    // sync UI
+    document.querySelectorAll('#tweaks .seg').forEach(seg=>{
+      const group = seg.dataset.group;
+      seg.querySelectorAll('button').forEach(b=>{
+        b.classList.toggle('on', b.dataset.val === state[group]);
+      });
+    });
+  }
+
+  // tweak click handlers
+  document.querySelectorAll('#tweaks .seg button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const group = btn.parentElement.dataset.group;
+      state[group] = btn.dataset.val;
+      apply();
+      try{
+        window.parent.postMessage({type: '__edit_mode_set_keys', edits: { [group]: state[group] }}, '*');
+      }catch(e){}
+    });
+  });
+
+  // edit-mode host protocol
+  window.addEventListener('message', (ev)=>{
+    const d = ev.data || {};
+    if(d.type === '__activate_edit_mode') body.classList.add('tweaks-on');
+    if(d.type === '__deactivate_edit_mode') body.classList.remove('tweaks-on');
+  });
+  try{
+    window.parent.postMessage({type: '__edit_mode_available'}, '*');
+  }catch(e){}
+
+  apply();
+})();
+</script>
+
+</body>
+</html>
